@@ -2,6 +2,11 @@
 
 All notable changes to `laravel-seo-generate-tags` will be documented in this file.
 
+## v1.1.1 - 2026-09-24
+
+- Fix: the Boost skill frontmatter was invalid YAML (an unquoted `description` containing `og:`/`twitter:`), so `boost:install`/`boost:update` silently skipped the skill. The description is now quoted.
+- The Boost resources test now parses the frontmatter with symfony/yaml, as Boost does, so this cannot regress.
+
 ## v1.1.0 - 2026-09-24
 
 - Ship a Laravel Boost skill (`resources/boost/skills/sharpapi-seo-generate-tags`) so AI coding agents use the async submit + `fetchResults()` flow, queued jobs and failed-job checks correctly.

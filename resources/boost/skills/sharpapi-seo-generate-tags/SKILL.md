@@ -1,6 +1,6 @@
 ---
 name: sharpapi-seo-generate-tags
-description: Generate SEO meta tags (title, description, keywords, Open Graph, Twitter Card) from page content via SharpAPI (sharpapi/laravel-seo-generate-tags). Use when filling meta_title/meta_description/meta_keywords or og:/twitter: tags with AI, or when code touches SeoGenerateTagsService, generateSeoTags(), fetchResults() or config/sharpapi-seo-generate-tags.php.
+description: "Generate SEO meta tags (title, description, keywords, Open Graph, Twitter Card) from page content via SharpAPI (sharpapi/laravel-seo-generate-tags). Use when filling meta_title/meta_description/meta_keywords or og:/twitter: tags with AI, or when code touches SeoGenerateTagsService, generateSeoTags(), fetchResults() or config/sharpapi-seo-generate-tags.php."
 ---
 
 # SharpAPI SEO Generate Tags (`sharpapi/laravel-seo-generate-tags`)

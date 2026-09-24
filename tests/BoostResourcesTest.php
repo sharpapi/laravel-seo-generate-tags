@@ -14,15 +14,11 @@ function boostFrontmatter(string $contents): array
         return [];
     }
 
-    $data = [];
+    // Parse as real YAML, the way Boost does: an unquoted value containing
+    // "og:" or "twitter:" is invalid YAML and Boost silently skips the skill.
+    $data = \Symfony\Component\Yaml\Yaml::parse($matches[1]);
 
-    foreach (preg_split('/\R/', $matches[1]) ?: [] as $line) {
-        if (preg_match('/^([a-z_-]+):\s*(.*)$/i', $line, $pair)) {
-            $data[$pair[1]] = trim($pair[2]);
-        }
-    }
-
-    return $data;
+    return is_array($data) ? $data : [];
 }
 
 it('ships the boost skill', function (): void {
