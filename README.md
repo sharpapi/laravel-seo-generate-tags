@@ -53,18 +53,24 @@ $seoTags = $service->generateSeoTags(
     'professional' // optional voice tone
 );
 
-// $seoTags will contain a JSON string with the generated meta tags
+// $seoTags is a status URL, not the result. fetchResults() polls until the job finishes
+// (run it in a queued job, not in a web request).
+$job = $service->fetchResults($seoTags);
+
+if ($job->status === \SharpAPI\Core\Enums\SharpApiJobStatusEnum::SUCCESS->value) {
+    $result = json_decode($job->getResultJson(), true);
+}
 ```
 
 ## Parameters
 
 - `text` (string): The text content or URL to generate meta tags from
-- `language` (string|null): The language for the meta tags (default: English)
+- `language` (string|null): The language for the meta tags as a full name, e.g. "English" (optional)
 - `voiceTone` (string|null): The tone of voice for the meta tag content (e.g., professional, casual)
 
 ## Response Format
 
-The response is a JSON string containing various meta tags:
+`fetchResults()` returns a `SharpApiJob`; its result is the `attributes.result` part of the API response below:
 
 ```json
 {
@@ -106,6 +112,20 @@ The response is a JSON string containing various meta tags:
 - Includes Open Graph tags for social media sharing
 - Adds Twitter Card meta tags
 - Optimizes content for search engines
+
+## AI agents (Laravel Boost)
+
+This package ships a [Laravel Boost](https://github.com/laravel/boost) skill, `sharpapi-seo-generate-tags`, that teaches AI coding agents how to call `SeoGenerateTagsService` correctly: submit, then `fetchResults()` in a queued job, check the job status, and read the result. It loads on demand and adds no always-on guideline. Boost 2 or newer is required.
+
+In the host app:
+
+```bash
+composer require laravel/boost --dev
+php artisan boost:install             # first time
+php artisan boost:update --discover   # already using Boost
+```
+
+Select `sharpapi/laravel-seo-generate-tags` when Boost lists the packages it found.
 
 ## Credits
 
